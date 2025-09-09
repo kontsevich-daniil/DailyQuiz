@@ -7,14 +7,26 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Primary,
-    secondary = Secondary,
+    primary = primary,
+    primaryContainer = dark_white,
+    onPrimaryContainer = grey,
+    secondary = secondary,
+    secondaryContainer = secondary_light,
+    background = background,
+    tertiary = border_stroke,
+    tertiaryContainer = star_color
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Primary,
-    secondary = Secondary,
-    background = Background,
+    primary = primary,
+    primaryContainer = dark_white,
+    onPrimaryContainer = grey,
+    secondary = secondary,
+    secondaryContainer = secondary_light,
+    background = background,
+    tertiary = border_stroke,
+    tertiaryContainer = star_color
+
 
     /* Other default colors to override
     surface = Color(0xFFFFFBFE),
