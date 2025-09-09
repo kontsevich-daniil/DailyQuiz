@@ -1,4 +1,4 @@
-package com.example.rick_and_morty_api.designSystem.theme
+package com.example.dailyquiz.designSystem.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -33,7 +33,7 @@ enum class ChosenTheme {
 }
 
 @Composable
-fun RickAndMortyAPITheme(
+fun DailyQuizTheme(
     darkTheme: ChosenTheme = ChosenTheme.AUTO,
     // Dynamic color is available on Android 12+
     dynamicColor: Boolean = true,

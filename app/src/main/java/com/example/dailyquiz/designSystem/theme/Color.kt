@@ -1,4 +1,4 @@
-package com.example.rick_and_morty_api.designSystem.theme
+package com.example.dailyquiz.designSystem.theme
 
 import androidx.compose.ui.graphics.Color
 

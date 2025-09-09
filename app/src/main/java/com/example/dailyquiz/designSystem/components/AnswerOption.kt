@@ -1,4 +1,4 @@
-package com.example.rick_and_morty_api.designSystem.components
+package com.example.dailyquiz.designSystem.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -11,13 +11,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.rick_and_morty_api.R
-import com.example.rick_and_morty_api.designSystem.theme.RickAndMortyAPITheme
+import com.example.dailyquiz.R
+import com.example.dailyquiz.designSystem.theme.DailyQuizTheme
 
 class AnswerOption {
 
@@ -48,7 +47,7 @@ class AnswerOption {
     @PreviewLightDark
     @Composable
     fun ButtonsPreview(){
-        RickAndMortyAPITheme {
+        DailyQuizTheme {
             Column {
                 RectangleButton(
                     stringResource(R.string.app_name),
