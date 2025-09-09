@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">DailyQuiz</string>
+    <string name="next">Далее</string>
+    <string name="start_over">Начать заново</string>
+    <string name="time_over_title">Время вышло!</string>
+    <string name="time_over_description">Вы не успели завершить викторину. Попробуйте еще раз!</string>
+    <string name="no_history_description">Вы еще не проходили \nни одной викторины</string>
+    <string name="start_quiz">Начать викторину</string>
+    <string name="question">Вопрос</string>
+    <string name="from">из</string>
+    <string name="history">История</string>
+    <string name="delete">Удалить</string>
+    <string name="welcome">Добро пожаловать в DailyQuiz!</string>
 </resources>
