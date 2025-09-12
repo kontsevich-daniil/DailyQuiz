@@ -16,13 +16,17 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.example.dailyquiz.R
 import com.example.dailyquiz.designSystem.components.HistoryButton
 import com.example.dailyquiz.designSystem.components.StartGamePanel
 import com.example.dailyquiz.designSystem.theme.DailyQuizTheme
+import com.example.dailyquiz.navigation.Screen
 
 @Composable
 fun MainScreen(
+    navController: NavController,
+    onClickStartQuiz: () -> Unit
 ) {
     Scaffold(
     ) { padding ->
@@ -33,7 +37,9 @@ fun MainScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceAround,
         ) {
-            HistoryButton {  }
+            HistoryButton {
+                navController.navigate(Screen.HistoryScreen.route)
+            }
             Column(
                 modifier = Modifier
                     .height(320.dp),
@@ -45,17 +51,12 @@ fun MainScreen(
                     contentDescription = "logo_icon",
                     tint = Color.Unspecified,
                 )
-                StartGamePanel()
+                StartGamePanel(
+                    onClickStartQuiz = onClickStartQuiz,
+                    enabledButton = true
+                    )
             }
             Spacer(modifier = Modifier.height(60.dp))
         }
-    }
-}
-
-@PreviewLightDark
-@Composable
-fun MainScreenPreview() {
-    DailyQuizTheme {
-        MainScreen()
     }
 }

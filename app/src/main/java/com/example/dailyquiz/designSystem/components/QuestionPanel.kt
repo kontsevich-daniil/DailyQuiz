@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -27,14 +28,21 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.dailyquiz.API.Data.QuestionData
 import com.example.dailyquiz.R
+import com.example.dailyquiz.designSystem.components.SelectedAnswer
 import com.example.dailyquiz.designSystem.theme.DailyQuizTheme
+import kotlinx.collections.immutable.ImmutableList
 
 @Composable
 fun QuestionPanel(
     question: String,
-    currentQuestion: String,
-    allQuestions: String,
+    currentQuestion: Int,
+    allQuestions: Int,
+    answers: List<String>,
+    selectedAnswer: Int,
+    onClickNextQuestion: () -> Unit,
+    buttonNextState: Boolean,
 ) {
     Column(
         modifier = Modifier
@@ -52,7 +60,7 @@ fun QuestionPanel(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = "${stringResource(R.string.question)} $currentQuestion ${stringResource(R.string.from)} $allQuestions" ,
+                text = "${stringResource(R.string.question)} $currentQuestion ${stringResource(R.string.from)} $allQuestions",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.secondaryContainer,
                 fontSize = 16.sp,
@@ -70,7 +78,10 @@ fun QuestionPanel(
                 fontWeight = FontWeight.Bold,
             )
             Spacer(modifier = Modifier.height(25.dp))
-            AnswersBlock()
+            AnswersBlock(
+                answers = answers,
+                selectedAnswer = selectedAnswer
+                )
         }
 
         Box(
@@ -79,43 +90,45 @@ fun QuestionPanel(
         ) {
             PrimaryButton(
                 text = stringResource(R.string.next),
-                onClick = { }
+                onClick = onClickNextQuestion,
+                buttonNextState
             )
         }
     }
 }
 
 @Composable
-fun AnswersBlock(){
+fun AnswersBlock(
+    answers: List<String>,
+    selectedAnswer: Int
+) {
     Column(
         verticalArrangement = Arrangement.spacedBy(15.dp)
     ) {
-        BaseAnswer(
-            stringResource(R.string.app_name),
-            onClick = {}
-        )
-        SuccessAnswer(
-            stringResource(R.string.app_name),
-            onClick = {}
-        )
-        BaseAnswer(
-            stringResource(R.string.app_name),
-            onClick = {}
-        )
-        BaseAnswer(
-            stringResource(R.string.app_name),
-            onClick = {}
-        )
+        answers.forEachIndexed { index, answer ->
+            if (index == selectedAnswer) {
+                SelectedAnswer(
+                    text = answer,
+                    onClick = { },
+                )
+            }
+            else {
+                BaseAnswer(
+                    text = answer,
+                    onClick = { },
+                )
+            }
+        }
     }
 }
 
 @Composable
 fun QuestionResult(
     question: String,
-    currentQuestion: String,
-    allQuestions: String,
+    currentQuestion: Int,
+    allQuestions: Int,
     isRight: Boolean
-    ) {
+) {
     Column(
         modifier = Modifier
             .width(340.dp)
@@ -131,12 +144,12 @@ fun QuestionResult(
                 .padding(top = 5.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Row (
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(start = 5.dp, end = 5.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
-            ){
+            ) {
                 Text(
                     text = "${stringResource(R.string.question)} $currentQuestion ${stringResource(R.string.from)} $allQuestions",
                     style = MaterialTheme.typography.bodyLarge,
@@ -168,7 +181,7 @@ fun QuestionResult(
                 fontWeight = FontWeight.Bold,
             )
             Spacer(modifier = Modifier.height(25.dp))
-            AnswersBlock()
+            //AnswersBlock(emptyList<String>() as ImmutableList<String>)
         }
     }
 }
@@ -182,17 +195,21 @@ fun QuestionPanelPreview() {
             modifier = Modifier
                 .background(Color.Transparent)
         ) {
-            /*QuestionPanel(
+            QuestionPanel(
                 question = "Как переводится слово «apple»?",
-                currentQuestion = "1",
-                allQuestions = "5",
-            )*/
-            QuestionResult(
+                currentQuestion = 1,
+                allQuestions = 5,
+                answers =  List<String>(4){"sdsd"},
+                2,
+                {},
+                false
+            )
+            /*QuestionResult(
                 question = "Как переводится слово «apple»?",
                 currentQuestion = "1",
                 allQuestions = "5",
                 true
-            )
+            )*/
         }
     }
 }

@@ -35,6 +35,7 @@ import com.example.dailyquiz.designSystem.theme.error_color
 fun PrimaryButton(
     text: String,
     onClick: () -> Unit,
+    enabled: Boolean
 ) {
     Button(
         modifier = Modifier
@@ -42,8 +43,11 @@ fun PrimaryButton(
             .height(50.dp),
         shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.background
+            containerColor = MaterialTheme.colorScheme.background,
+            disabledContainerColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            disabledContentColor = MaterialTheme.colorScheme.primary,
         ),
+        enabled = enabled,
         onClick = onClick
     ) {
         Text(
@@ -137,7 +141,8 @@ fun ButtonsPreview() {
 
             PrimaryButton(
                 text = "Next",
-                onClick = {}
+                onClick = {},
+                false
             )
             Spacer(modifier = Modifier.height(10.dp))
             HistoryButton (

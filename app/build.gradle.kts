@@ -2,7 +2,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    id("com.google.devtools.ksp")
+    id("com.google.devtools.ksp") version "2.0.21-1.0.27"
+    id("com.google.dagger.hilt.android") version "2.56.2"
 }
 
 android {
@@ -17,6 +18,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables {
+            useSupportLibrary = true
+        }
     }
 
     buildTypes {
@@ -50,7 +54,6 @@ android {
 }
 
 dependencies {
-
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -85,12 +88,17 @@ dependencies {
     implementation(libs.converter.scalars)
     //Gson
     implementation(libs.gson)
+    //Gson Converter
+    implementation(libs.gson.retrofit.converter)
     // Room library
     implementation(libs.androidx.room.runtime)
     // Room extensions for Kotlin Coroutines, Kotlin Flows
     implementation(libs.androidx.room.ktx)
     // Room codegen
     ksp(libs.androidx.room.compiler)
+    hilt {
+        enableAggregatingTask = false
+    }
     // Hilt dependency
     implementation(libs.hilt.android)
     // Hilt navigation

@@ -32,6 +32,8 @@ import com.example.dailyquiz.designSystem.theme.DailyQuizTheme
 
 @Composable
 fun StartGamePanel(
+    onClickStartQuiz: () -> Unit,
+    enabledButton: Boolean
 ){
     Column(
         modifier = Modifier
@@ -66,7 +68,8 @@ fun StartGamePanel(
         ) {
             PrimaryButton(
                 text = stringResource(R.string.start_quiz),
-                onClick = { }
+                onClick = onClickStartQuiz,
+                enabled = enabledButton
             )
         }
     }
@@ -80,7 +83,10 @@ fun StartGamePreview() {
             modifier = Modifier
                 .background(Color.Transparent)
         ) {
-            StartGamePanel ()
+            StartGamePanel(
+                enabledButton = true,
+                onClickStartQuiz = {}
+                )
         }
     }
 }
