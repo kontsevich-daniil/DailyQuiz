@@ -11,13 +11,14 @@ composeBom = "2024.09.00"
 coilCompose = "3.0.0"
 composeShimmer = "1.0.4"
 foundationVersion = "1.8.2"
-hiltAndroidCompiler = "2.51.1"
+hiltAndroidCompiler = "2.56.2"
 hiltNavigationCompose = "1.2.0"
 kotlinxCollectionsImmutable = "0.3.8"
 materialIconsExtended = "1.7.8"
 retrofitVersion = "2.9.0"
-gsonVersion = "2.12.1"
-roomVersion = "2.7.2"
+gsonVersion = "2.13.1"
+converterGsonVersion = "2.3.0"
+roomVersion = "2.8.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -51,6 +52,7 @@ kotlinx-collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collec
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofitVersion"  }
 converter-scalars = { group = "com.squareup.retrofit2", name = "converter-scalars", version.ref = "retrofitVersion"  }
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gsonVersion"  }
+gson-retrofit-converter = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "converterGsonVersion"  }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

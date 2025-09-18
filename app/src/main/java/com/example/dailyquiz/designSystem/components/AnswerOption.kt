@@ -47,7 +47,8 @@ fun BaseAnswer(
         contentPadding = PaddingValues(start = 15.dp),
         border = BorderStroke(width = 1.dp, borderColor),
         colors = ButtonDefaults.buttonColors(
-            containerColor = backgroundColor
+            containerColor = backgroundColor,
+            disabledContainerColor = backgroundColor
         ),
         onClick = onClick
     ) {

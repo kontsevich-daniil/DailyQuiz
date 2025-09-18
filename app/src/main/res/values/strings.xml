@@ -10,5 +10,7 @@
     <string name="from">из</string>
     <string name="history">История</string>
     <string name="delete">Удалить</string>
-    <string name="welcome">Добро пожаловать в DailyQuiz!</string>
+    <string name="welcome">Добро пожаловать в DailyQuiz!</string>
+    <string name="no_back_question">Вернуться к предыдущим вопросам нельзя</string>
+    <string name="bad_request">Ошибка! Попробуйте ещё раз</string>
 </resources>

@@ -64,7 +64,8 @@ fun ResultPanel(
         ) {
             PrimaryButton(
                 text = stringResource(R.string.next),
-                onClick = { }
+                onClick = { },
+                true
             )
         }
     }
