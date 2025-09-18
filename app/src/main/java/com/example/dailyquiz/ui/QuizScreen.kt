@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -26,16 +27,18 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.dailyquiz.R
 import com.example.dailyquiz.designSystem.components.QuestionPanel
 import com.example.dailyquiz.designSystem.theme.DailyQuizTheme
+import com.example.dailyquiz.root.MainViewModel
 import kotlinx.collections.immutable.ImmutableList
 
 @Composable
 fun QuizScreen(
+    viewModel: MainViewModel = hiltViewModel(),
     onBackScreen: () -> Unit,
     onClickNextQuestion: () -> Unit,
-    //answers: List<String>,
 ) {
     Scaffold(
     ) { padding ->
@@ -56,10 +59,10 @@ fun QuizScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 QuestionPanel(
-                    question = "Как переводится слово «apple»?",
-                    currentQuestion = 1,
-                    allQuestions = 5,
-                    answers = listOf(),
+                    question = viewModel.currentQuestion.collectAsState().value.question,
+                    currentQuestion = viewModel.currentCountQuestion,
+                    allQuestions = viewModel.limit,
+                    answers = viewModel.currentQuestion.collectAsState().value.incorrectAnswers,
                     selectedAnswer = 0,
                     onClickNextQuestion = onClickNextQuestion,
                     buttonNextState = true
@@ -109,11 +112,13 @@ private fun HeaderScreenBlock(
 @Composable
 fun QuizScreenPreview() {
     DailyQuizTheme {
+        var mainViewModel = hiltViewModel<MainViewModel>()
         Column(
             modifier = Modifier
                 .background(Color.Transparent)
         ) {
             QuizScreen(
+                viewModel = mainViewModel,
                 onBackScreen = {},
                 onClickNextQuestion = {},
             )

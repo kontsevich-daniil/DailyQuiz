@@ -1,20 +1,19 @@
 package com.example.dailyquiz.API.Data
 
+import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-@Serializable
 data class QuizData (
-    @SerialName("response_code") val responseCode : Int,
-    @SerialName("results") val results : List<QuestionData>,
+    @SerializedName("response_code") val responseCode : Int,
+    @SerializedName("results") val results : List<QuestionData>,
 )
 
-@Serializable
 data class QuestionData(
-    @SerialName("type") val type: String,
-    @SerialName("difficulty") val difficulty: String,
-    @SerialName("category") val category: String,
-    @SerialName("question") val question: String,
-    @SerialName("correct_answer") val correctAnswer: String,
-    @SerialName("incorrect_answers") val incorrectAnswers: List<String>,
+    @SerializedName("type") val type: String,
+    @SerializedName("difficulty") val difficulty: String,
+    @SerializedName("category") val category: String,
+    @SerializedName("question") val question: String,
+    @SerializedName("correct_answer") val correctAnswer: String,
+    @SerializedName("incorrect_answers") val incorrectAnswers: List<String>
 )

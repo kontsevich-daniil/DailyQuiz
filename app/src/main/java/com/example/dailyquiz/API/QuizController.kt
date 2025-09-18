@@ -14,8 +14,8 @@ class QuizController {
 
     val apiService: QuizService = retrofit.create(QuizService::class.java)
 
-    suspend fun requestRandomQuiz(count: Int): Response<QuizData?>? {
-        val response = apiService.getRandomQuiz(count).execute()
+    suspend fun requestRandomQuiz(count: Int): Response<QuizData>? {
+        val response = apiService.getRandomQuiz(count)
         if (response.isSuccessful) {
             val body = response.body()
             if (body != null) {

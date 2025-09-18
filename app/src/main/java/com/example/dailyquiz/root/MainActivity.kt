@@ -18,7 +18,6 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             DailyQuizTheme {
-                //val viewModel: MainViewModel = hiltViewModel()
                 val navController = rememberNavController()
                 LaunchedEffect(true) {
                     navController.navigate(Screen.HomeScreen.route){

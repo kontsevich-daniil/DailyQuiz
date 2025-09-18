@@ -72,6 +72,7 @@ fun StartGamePanel(
                 enabled = enabledButton
             )
         }
+
     }
 }
 
