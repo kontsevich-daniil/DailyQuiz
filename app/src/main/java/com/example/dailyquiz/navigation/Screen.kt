@@ -7,5 +7,6 @@ sealed class Screen(val route: String) {
     object QuizDetail : Screen("quiz_detail/{quizId}") {
         fun createRoute(quizId: Long) = "quiz_detail/$quizId"
     }
+    object ResultScreen: Screen("result_screen")
 
 }

@@ -35,6 +35,7 @@ fun ResultPanel(
     titleText: String,
     descriptionText: String,
     currentStar: Int,
+    onClick: () -> Unit,
 ){
     Column(
         modifier = Modifier
@@ -64,7 +65,7 @@ fun ResultPanel(
         ) {
             PrimaryButton(
                 text = stringResource(R.string.next),
-                onClick = { },
+                onClick = onClick,
                 true
             )
         }
@@ -151,6 +152,7 @@ fun ResultPanelPreview() {
                 titleText = "Почти идеально!",
                 descriptionText = "4/5— очень близко к совершенству. Ещё один шаг!",
                 currentStar = 4,
+                {}
             )
         }
     }

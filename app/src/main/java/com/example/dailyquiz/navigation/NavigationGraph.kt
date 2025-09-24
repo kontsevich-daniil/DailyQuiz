@@ -2,11 +2,6 @@ package com.example.dailyquiz.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -17,10 +12,12 @@ import com.example.dailyquiz.ui.HistoryScreen
 import com.example.dailyquiz.ui.MainScreen
 import com.example.dailyquiz.ui.QuizDetailScreen
 import com.example.dailyquiz.ui.QuizScreen
+import com.example.dailyquiz.ui.ResultScreen
 
 @Composable
 fun NavigationGraph(
     navController: NavHostController,
+    mainViewModel: MainViewModel,
 ) {
     NavHost(
         navController = navController,
@@ -28,17 +25,17 @@ fun NavigationGraph(
     ) {
 
         composable(Screen.HomeScreen.route) {
-            val mainViewModel: MainViewModel = hiltViewModel()
-
             LaunchedEffect(mainViewModel.isSuccess.value) {
                 if (mainViewModel.isSuccess.value) {
                     navController.navigate(Screen.QuizScreen.route) {
                         popUpTo(Screen.HomeScreen.route) { inclusive = true }
                     }
+                    mainViewModel.resetRequest()
                 }
             }
 
             MainScreen(
+                viewModel = mainViewModel,
                 navController = navController,
             )
         }
@@ -52,12 +49,24 @@ fun NavigationGraph(
         }
 
         composable(Screen.QuizScreen.route) {
+            LaunchedEffect(mainViewModel.isEndQuiz.value) {
+                if (mainViewModel.isEndQuiz.value) {
+                    navController.navigate(Screen.ResultScreen.route)
+                }
+            }
+
             QuizScreen(
+                viewModel = mainViewModel,
                 onBackScreen = {
                     navController.navigate(Screen.HomeScreen.route)
-                },
-                onClickNextQuestion = {
+                }
+            )
+        }
 
+        composable(Screen.ResultScreen.route) {
+            ResultScreen(
+                onClickMainScreen = {
+                    navController.navigate(Screen.HomeScreen.route)
                 }
             )
         }

@@ -42,6 +42,7 @@ fun QuestionPanel(
     answers: List<String>,
     selectedAnswer: Int,
     onClickNextQuestion: () -> Unit,
+    onClickAnswer: (Int) -> Unit,
     buttonNextState: Boolean,
 ) {
     Column(
@@ -80,8 +81,9 @@ fun QuestionPanel(
             Spacer(modifier = Modifier.height(25.dp))
             AnswersBlock(
                 answers = answers,
-                selectedAnswer = selectedAnswer
-                )
+                selectedAnswer = selectedAnswer,
+                onClickAnswer = { onClickAnswer(it) }
+            )
         }
 
         Box(
@@ -100,7 +102,8 @@ fun QuestionPanel(
 @Composable
 fun AnswersBlock(
     answers: List<String>,
-    selectedAnswer: Int
+    selectedAnswer: Int,
+    onClickAnswer: (Int) -> Unit
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(15.dp)
@@ -109,13 +112,12 @@ fun AnswersBlock(
             if (index == selectedAnswer) {
                 SelectedAnswer(
                     text = answer,
-                    onClick = { },
+                    onClick = { onClickAnswer(index) },
                 )
-            }
-            else {
+            } else {
                 BaseAnswer(
                     text = answer,
-                    onClick = { },
+                    onClick = { onClickAnswer(index) },
                 )
             }
         }
@@ -199,8 +201,9 @@ fun QuestionPanelPreview() {
                 question = "Как переводится слово «apple»?",
                 currentQuestion = 1,
                 allQuestions = 5,
-                answers =  List<String>(4){"sdsd"},
+                answers = List<String>(4) { "sdsd" },
                 2,
+                {},
                 {},
                 false
             )

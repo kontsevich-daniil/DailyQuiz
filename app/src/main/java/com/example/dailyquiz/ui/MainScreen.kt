@@ -42,7 +42,7 @@ import com.example.dailyquiz.root.MainViewModel
 
 @Composable
 fun MainScreen(
-    viewModel: MainViewModel = hiltViewModel(),
+    viewModel: MainViewModel,
     navController: NavController,
 ) {
     Scaffold(
