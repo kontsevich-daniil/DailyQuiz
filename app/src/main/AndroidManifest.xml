@@ -3,7 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
+        android:name=".di.DailyQuizApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -12,8 +14,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.DailyQuiz"
-        tools:targetApi="31"
-        android:name=".di.DailyQuizApp">
+        tools:targetApi="31">
         <activity
             android:name=".root.MainActivity"
             android:exported="true"

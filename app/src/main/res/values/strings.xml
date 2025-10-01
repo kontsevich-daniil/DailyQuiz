@@ -13,4 +13,6 @@
     <string name="welcome">Добро пожаловать в DailyQuiz!</string>
     <string name="no_back_question">Вернуться к предыдущим вопросам нельзя</string>
     <string name="bad_request">Ошибка! Попробуйте ещё раз</string>
+    <string name="result">Результаты</string>
+    <string name="restart">начать заново</string>
 </resources>

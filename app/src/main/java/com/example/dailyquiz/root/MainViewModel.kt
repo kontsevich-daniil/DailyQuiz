@@ -1,12 +1,13 @@
 package com.example.dailyquiz.root
 
 import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.dailyquiz.API.Data.QuestionData
 import com.example.dailyquiz.API.Data.QuizData
-import com.example.dailyquiz.API.QuizController
+import com.example.dailyquiz.repository.NetworkRep
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -16,12 +17,11 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class MainViewModel @Inject constructor() : ViewModel() {
-
-    private val _quizController by lazy { QuizController() }
+class MainViewModel @Inject constructor(
+    private val repository: NetworkRep
+) : ViewModel() {
 
     private val _quiz = MutableStateFlow<QuizData>(QuizData(0, listOf()))
-    val quiz: StateFlow<QuizData> = _quiz.asStateFlow()
 
     private val _currentQuestion = MutableStateFlow<QuestionData>(
         QuestionData(
@@ -33,9 +33,28 @@ class MainViewModel @Inject constructor() : ViewModel() {
             incorrectAnswers = emptyList()
         )
     )
-    val currentQuestion: StateFlow<QuestionData> = _currentQuestion.asStateFlow()
-    //val answers: List<String> = _currentQuestion.asStateFlow().value.incorrectAnswers + _currentQuestion.asStateFlow().value.correctAnswer
 
+    val currentQuestion: StateFlow<QuestionData> = _currentQuestion.asStateFlow()
+
+    private val _answers: MutableStateFlow<List<String>> = MutableStateFlow(listOf())
+    val answers = _answers.asStateFlow()
+
+    private var _selectedAnswer = mutableStateOf("")
+
+    private var _currentCountQuestion = mutableIntStateOf(0)
+    val currentCountQuestion = _currentCountQuestion
+
+    private var _selectedNumberAnswer = mutableIntStateOf(-1)
+    val selectedNumberAnswer = _selectedNumberAnswer
+
+    private var _correctAnswerCount = mutableIntStateOf(0)
+    val correctAnswerCount = _correctAnswerCount
+
+    private var _nextButtonState = mutableStateOf(false)
+    val nextButtonState: State<Boolean> = _nextButtonState
+
+    private var _isEndQuiz = mutableStateOf(false)
+    val isEndQuiz: State<Boolean> = _isEndQuiz
 
     private var _loading = mutableStateOf(false)
     val loading: State<Boolean> = _loading
@@ -46,52 +65,72 @@ class MainViewModel @Inject constructor() : ViewModel() {
     private var _failedRequest = mutableStateOf(false)
     val failedRequest: State<Boolean> = _failedRequest
 
-    private var _failedResponse = mutableStateOf(false)
-    val failedResponse: State<Boolean> = _failedResponse
-
     private val _limit = 5
     val limit = _limit
-
-    private var _currentCountQuestion = 0
-    val currentCountQuestion = _currentCountQuestion + 1
-
-    init {
-        //loadingQuiz()
-    }
 
     fun loadingQuiz() {
         if (_loading.value == true)
             return
+
         viewModelScope.launch {
             _loading.value = true
-            _isSuccess.value = false
-            try {
-                val response = _quizController.requestRandomQuiz(
-                    count = _limit
-                )
-                if (response == null) {
-                    _failedResponse.value = true
-                    _loading.value = false
-                    return@launch
-                }
-                _quiz.update { response.body()!! }
-                updateQuestion()
-                _isSuccess.value = true
-            } catch (e: Exception) {
-                println(e)
+            val response = repository.getRandomQuiz(
+                count = _limit
+            )
+            if (response == null) {
                 _failedRequest.value = true
-            } finally {
                 _loading.value = false
+                return@launch
             }
+            _quiz.update { response.body()!! }
+            getQuestion()
+            _isSuccess.value = true
         }
     }
 
-    fun updateQuestion() {
-        _currentQuestion.update { _quiz.asStateFlow().value.results[_currentCountQuestion] }
-        _currentCountQuestion++
+    fun selectAnswer(index: Int, answer: String) {
+        _selectedNumberAnswer.intValue = index
+        _selectedAnswer.value = answer
+        _nextButtonState.value = true
     }
 
-    fun resetFailedRequest() {
+    fun nextQuestion() {
+        if (_selectedAnswer.value == currentQuestion.value.correctAnswer) {
+            _correctAnswerCount.intValue++
+        }
+
+        getQuestion()
+        resetQuestion()
+    }
+
+    fun getQuestion() {
+        if (_currentCountQuestion.intValue == _quiz.asStateFlow().value.results.size) {
+            _isEndQuiz.value = true
+            return
+        }
+
+        _currentQuestion.update { _quiz.asStateFlow().value.results[_currentCountQuestion.intValue] }
+        _answers.update {
+            (currentQuestion.value.incorrectAnswers + currentQuestion.value.correctAnswer).shuffled()
+        }
+        _currentCountQuestion.intValue++
+    }
+
+    fun resetQuestion() {
+        _selectedNumberAnswer.intValue = -1
+        _nextButtonState.value = false
+    }
+
+    fun resetRequest() {
         _failedRequest.value = false
+        _isSuccess.value = false
+        _loading.value = false
+    }
+
+    fun resetState() {
+        resetQuestion()
+        _isEndQuiz.value = false
+        _currentCountQuestion.intValue = 0
+        _correctAnswerCount.intValue = 0
     }
 }

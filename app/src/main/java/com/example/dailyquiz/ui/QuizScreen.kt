@@ -32,14 +32,14 @@ import com.example.dailyquiz.R
 import com.example.dailyquiz.designSystem.components.QuestionPanel
 import com.example.dailyquiz.designSystem.theme.DailyQuizTheme
 import com.example.dailyquiz.root.MainViewModel
-import kotlinx.collections.immutable.ImmutableList
 
 @Composable
 fun QuizScreen(
-    viewModel: MainViewModel = hiltViewModel(),
+    viewModel: MainViewModel,
     onBackScreen: () -> Unit,
-    onClickNextQuestion: () -> Unit,
 ) {
+    val question = viewModel.currentQuestion.collectAsState()
+
     Scaffold(
     ) { padding ->
         Column(
@@ -59,13 +59,15 @@ fun QuizScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 QuestionPanel(
-                    question = viewModel.currentQuestion.collectAsState().value.question,
-                    currentQuestion = viewModel.currentCountQuestion,
+                    question = question.value.question,
+                    currentQuestion = viewModel.currentCountQuestion.intValue,
                     allQuestions = viewModel.limit,
-                    answers = viewModel.currentQuestion.collectAsState().value.incorrectAnswers,
-                    selectedAnswer = 0,
-                    onClickNextQuestion = onClickNextQuestion,
-                    buttonNextState = true
+                    answers = viewModel.answers.collectAsState().value,
+                    selectedAnswer = viewModel.selectedNumberAnswer.intValue,
+                    onClickNextQuestion = { viewModel.nextQuestion() },
+                    onClickAnswer = { index: Int, answer: String -> viewModel.selectAnswer(index, answer)
+                    },
+                    buttonNextState = viewModel.nextButtonState.value
                 )
                 Text(
                     text = stringResource(R.string.no_back_question),
@@ -120,7 +122,6 @@ fun QuizScreenPreview() {
             QuizScreen(
                 viewModel = mainViewModel,
                 onBackScreen = {},
-                onClickNextQuestion = {},
             )
         }
     }

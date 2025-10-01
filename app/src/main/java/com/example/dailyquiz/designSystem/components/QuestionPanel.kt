@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -28,11 +27,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.dailyquiz.API.Data.QuestionData
 import com.example.dailyquiz.R
-import com.example.dailyquiz.designSystem.components.SelectedAnswer
 import com.example.dailyquiz.designSystem.theme.DailyQuizTheme
-import kotlinx.collections.immutable.ImmutableList
 
 @Composable
 fun QuestionPanel(
@@ -42,6 +38,7 @@ fun QuestionPanel(
     answers: List<String>,
     selectedAnswer: Int,
     onClickNextQuestion: () -> Unit,
+    onClickAnswer: (Int, String) -> Unit,
     buttonNextState: Boolean,
 ) {
     Column(
@@ -80,8 +77,9 @@ fun QuestionPanel(
             Spacer(modifier = Modifier.height(25.dp))
             AnswersBlock(
                 answers = answers,
-                selectedAnswer = selectedAnswer
-                )
+                selectedAnswer = selectedAnswer,
+                onClickAnswer = { index: Int, answer: String -> onClickAnswer(index, answer) }
+            )
         }
 
         Box(
@@ -100,7 +98,8 @@ fun QuestionPanel(
 @Composable
 fun AnswersBlock(
     answers: List<String>,
-    selectedAnswer: Int
+    selectedAnswer: Int,
+    onClickAnswer: (Int, String) -> Unit
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(15.dp)
@@ -109,13 +108,12 @@ fun AnswersBlock(
             if (index == selectedAnswer) {
                 SelectedAnswer(
                     text = answer,
-                    onClick = { },
+                    onClick = { onClickAnswer(index, answer) },
                 )
-            }
-            else {
+            } else {
                 BaseAnswer(
                     text = answer,
-                    onClick = { },
+                    onClick = { onClickAnswer(index, answer) },
                 )
             }
         }
@@ -199,9 +197,10 @@ fun QuestionPanelPreview() {
                 question = "Как переводится слово «apple»?",
                 currentQuestion = 1,
                 allQuestions = 5,
-                answers =  List<String>(4){"sdsd"},
+                answers = List<String>(4) { "sdsd" },
                 2,
                 {},
+                { index: Int, answer: String -> },
                 false
             )
             /*QuestionResult(
