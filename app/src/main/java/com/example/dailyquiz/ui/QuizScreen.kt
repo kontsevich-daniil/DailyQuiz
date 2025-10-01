@@ -65,7 +65,8 @@ fun QuizScreen(
                     answers = viewModel.answers.collectAsState().value,
                     selectedAnswer = viewModel.selectedNumberAnswer.intValue,
                     onClickNextQuestion = { viewModel.nextQuestion() },
-                    onClickAnswer = { viewModel.selectAnswer(it) },
+                    onClickAnswer = { index: Int, answer: String -> viewModel.selectAnswer(index, answer)
+                    },
                     buttonNextState = viewModel.nextButtonState.value
                 )
                 Text(

@@ -51,7 +51,12 @@ fun NavigationGraph(
         composable(Screen.QuizScreen.route) {
             LaunchedEffect(mainViewModel.isEndQuiz.value) {
                 if (mainViewModel.isEndQuiz.value) {
-                    navController.navigate(Screen.ResultScreen.route)
+                    navController.navigate(
+                        Screen.ResultScreen.createRoute(
+                            mainViewModel.correctAnswerCount.intValue
+                        )
+                    )
+                    mainViewModel.resetState()
                 }
             }
 
@@ -63,12 +68,23 @@ fun NavigationGraph(
             )
         }
 
-        composable(Screen.ResultScreen.route) {
-            ResultScreen(
-                onClickMainScreen = {
-                    navController.navigate(Screen.HomeScreen.route)
+        composable(
+            Screen.ResultScreen.route,
+            arguments = listOf(
+                navArgument("starsCount") {
+                    type = NavType.IntType
+                    nullable = false
                 }
             )
+        ) {
+            it.arguments?.getInt("starsCount")?.let {
+                ResultScreen(
+                    starCount = it,
+                    onClickMainScreen = {
+                        navController.navigate(Screen.HomeScreen.route)
+                    }
+                )
+            }
         }
 
         composable(

@@ -22,7 +22,6 @@ class MainViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val _quiz = MutableStateFlow<QuizData>(QuizData(0, listOf()))
-    val quiz: StateFlow<QuizData> = _quiz.asStateFlow()
 
     private val _currentQuestion = MutableStateFlow<QuestionData>(
         QuestionData(
@@ -36,14 +35,20 @@ class MainViewModel @Inject constructor(
     )
 
     val currentQuestion: StateFlow<QuestionData> = _currentQuestion.asStateFlow()
+
     private val _answers: MutableStateFlow<List<String>> = MutableStateFlow(listOf())
     val answers = _answers.asStateFlow()
+
+    private var _selectedAnswer = mutableStateOf("")
 
     private var _currentCountQuestion = mutableIntStateOf(0)
     val currentCountQuestion = _currentCountQuestion
 
     private var _selectedNumberAnswer = mutableIntStateOf(-1)
     val selectedNumberAnswer = _selectedNumberAnswer
+
+    private var _correctAnswerCount = mutableIntStateOf(0)
+    val correctAnswerCount = _correctAnswerCount
 
     private var _nextButtonState = mutableStateOf(false)
     val nextButtonState: State<Boolean> = _nextButtonState
@@ -78,30 +83,40 @@ class MainViewModel @Inject constructor(
                 return@launch
             }
             _quiz.update { response.body()!! }
-            nextQuestion()
+            getQuestion()
             _isSuccess.value = true
         }
     }
 
-    fun selectAnswer(index: Int) {
+    fun selectAnswer(index: Int, answer: String) {
         _selectedNumberAnswer.intValue = index
+        _selectedAnswer.value = answer
         _nextButtonState.value = true
     }
 
     fun nextQuestion() {
-        if (_currentCountQuestion.intValue == _quiz.asStateFlow().value.results.size){
-            _isEndQuiz.value = true
-            return
+        if (_selectedAnswer.value == currentQuestion.value.correctAnswer) {
+            _correctAnswerCount.intValue++
         }
-        _currentQuestion.update { _quiz.asStateFlow().value.results[_currentCountQuestion.intValue] }
-        _answers.update {
-            _currentQuestion.asStateFlow().value.incorrectAnswers + _currentQuestion.asStateFlow().value.correctAnswer
-        }
-        _currentCountQuestion.intValue++
+
+        getQuestion()
         resetQuestion()
     }
 
-    fun resetQuestion(){
+    fun getQuestion() {
+        if (_currentCountQuestion.intValue == _quiz.asStateFlow().value.results.size) {
+            _isEndQuiz.value = true
+            return
+        }
+
+        _currentQuestion.update { _quiz.asStateFlow().value.results[_currentCountQuestion.intValue] }
+        _answers.update {
+            (currentQuestion.value.incorrectAnswers + currentQuestion.value.correctAnswer).shuffled()
+        }
+        _currentCountQuestion.intValue++
+    }
+
+    fun resetQuestion() {
         _selectedNumberAnswer.intValue = -1
         _nextButtonState.value = false
     }
@@ -110,5 +125,12 @@ class MainViewModel @Inject constructor(
         _failedRequest.value = false
         _isSuccess.value = false
         _loading.value = false
+    }
+
+    fun resetState() {
+        resetQuestion()
+        _isEndQuiz.value = false
+        _currentCountQuestion.intValue = 0
+        _correctAnswerCount.intValue = 0
     }
 }
