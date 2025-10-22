@@ -106,7 +106,7 @@ fun QuizHistoryPanel(
         ) {
             PrimaryButton(
                 text = stringResource(R.string.start_quiz),
-                onClick = { },
+                onClick = onClick,
                 true
             )
         }

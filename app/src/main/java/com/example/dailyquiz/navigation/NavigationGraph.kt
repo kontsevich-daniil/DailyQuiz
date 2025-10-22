@@ -43,8 +43,16 @@ fun NavigationGraph(
         composable(Screen.HistoryScreen.route) {
             HistoryScreen(
                 onClickStartQuiz = {
-                    navController.navigate(Screen.QuizScreen.route)
-                }
+                    navController.navigate(Screen.HomeScreen.route)
+                },
+                onClickHistoryQuiz = { id: Long ->
+                    navController.navigate(
+                        Screen.QuizDetail.createRoute(
+                            id
+                        )
+                    )
+                },
+                onBackScreen = { navController.navigateUp() }
             )
         }
 
@@ -56,6 +64,7 @@ fun NavigationGraph(
                             mainViewModel.correctAnswerCount.intValue
                         )
                     )
+                    mainViewModel.saveQuiz()
                     mainViewModel.resetState()
                 }
             }

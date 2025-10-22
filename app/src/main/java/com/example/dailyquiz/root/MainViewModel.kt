@@ -7,18 +7,25 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.dailyquiz.API.Data.QuestionData
 import com.example.dailyquiz.API.Data.QuizData
+import com.example.dailyquiz.model.PreferencesManager
+import com.example.dailyquiz.model.dbentity.QuestionEntity
+import com.example.dailyquiz.model.dbentity.QuizEntity
 import com.example.dailyquiz.repository.NetworkRep
+import com.example.dailyquiz.repository.QuizHistoryRepo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.LocalDateTime
 import javax.inject.Inject
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
-    private val repository: NetworkRep
+    private val networkRepository: NetworkRep,
+    private val quizRepository: QuizHistoryRepo,
+    private val preferencesManager: PreferencesManager,
 ) : ViewModel() {
 
     private val _quiz = MutableStateFlow<QuizData>(QuizData(0, listOf()))
@@ -74,7 +81,7 @@ class MainViewModel @Inject constructor(
 
         viewModelScope.launch {
             _loading.value = true
-            val response = repository.getRandomQuiz(
+            val response = networkRepository.getRandomQuiz(
                 count = _limit
             )
             if (response == null) {
@@ -132,5 +139,28 @@ class MainViewModel @Inject constructor(
         _isEndQuiz.value = false
         _currentCountQuestion.intValue = 0
         _correctAnswerCount.intValue = 0
+    }
+
+    fun saveQuiz(){
+        viewModelScope.launch {
+            val idQuiz = quizRepository.insertQuiz(
+                quiz = QuizEntity(
+                    quizName = "Quiz ${preferencesManager.updatedQuizCount()}",
+                    stars = _correctAnswerCount.intValue,
+                    timeFinish = LocalDateTime.now()
+
+                )
+            )
+
+            _quiz.asStateFlow().value.results.forEach {
+                quizRepository.insertQuestion(
+                    question = QuestionEntity(
+                        quizId = idQuiz,
+                        question = it.question,
+                        answers = (it.incorrectAnswers + it.correctAnswer).joinToString()
+                    )
+                )
+            }
+        }
     }
 }
